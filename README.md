@@ -1,2 +1,2 @@
 # muaythai-system
-Sistema de Desenvolvimento para gestão de academia de muay thay, com funcionalidades para cadastroe de alunos, controle de treinos ,acompanhamentos de desempenho e gerenciamento de pagamentos
+Sistema em Desenvolvimento para gestão de academia de Muay Thay, com funcionalidades para cadastro de alunos, controle de treinos ,acompanhamentos de desempenho e gerenciamento de pagamentos
