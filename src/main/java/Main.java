@@ -1,4 +1,5 @@
 import model.Aluno;
+import model.Pagamento;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -8,10 +9,11 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         ArrayList<Aluno> listaAlunos = new ArrayList<>();
+        ArrayList<Pagamento> listaPagamentos = new ArrayList<>();
 
         int opcao = 0;
 
-        while (opcao != 6) {
+        while (opcao != 7) {
 
             System.out.println("\n=== SISTEMA ACADEMIA ===");
             System.out.println("1 - Cadastrar aluno");
@@ -19,7 +21,8 @@ public class Main {
             System.out.println("3 - Inativar aluno");
             System.out.println("4 - Pesquisar aluno por nome");
             System.out.println("5 - Registrar pagamento");
-            System.out.println("6 - Sair");
+            System.out.println("6 - Ver histórico de pagamentos");
+            System.out.println("7 - Sair");
 
             System.out.print("Escolha uma opcao: ");
             opcao = scanner.nextInt();
@@ -64,7 +67,6 @@ public class Main {
                 listaAlunos.add(aluno);
 
                 System.out.println("\nAluno cadastrado com sucesso!");
-
             }
 
             // LISTAR ALUNOS
@@ -82,9 +84,7 @@ public class Main {
                         a.exibirDados();
                         System.out.println("-------------------");
                     }
-
                 }
-
             }
 
             // INATIVAR ALUNO
@@ -104,7 +104,6 @@ public class Main {
                                 (i + 1) + " - " +
                                 listaAlunos.get(i).getNome()
                         );
-
                     }
 
                     System.out.print("Digite o número do aluno: ");
@@ -118,18 +117,13 @@ public class Main {
 
                         alunoSelecionado.inativar();
 
-                        System.out.println(
-                                "Aluno inativado com sucesso."
-                        );
+                        System.out.println("Aluno inativado com sucesso.");
 
                     } else {
 
                         System.out.println("Opção inválida.");
-
                     }
-
                 }
-
             }
 
             // PESQUISAR POR NOME
@@ -152,19 +146,14 @@ public class Main {
 
                             a.exibirDados();
                             encontrado = true;
-
                         }
-
                     }
 
                     if (!encontrado) {
 
                         System.out.println("Aluno não encontrado.");
-
                     }
-
                 }
-
             }
 
             // REGISTRAR PAGAMENTO
@@ -184,7 +173,6 @@ public class Main {
                                 (i + 1) + " - " +
                                 listaAlunos.get(i).getNome()
                         );
-
                     }
 
                     System.out.print("Digite o número do aluno: ");
@@ -202,55 +190,72 @@ public class Main {
                         int forma = scanner.nextInt();
                         scanner.nextLine();
 
+                        String formaPagamento = "";
+
                         if (forma == 1) {
 
-                            System.out.println(
-                                    "Pagamento realizado com Cartão de crédito."
-                            );
+                            formaPagamento = "Cartão de crédito";
+                            System.out.println("Pagamento realizado com Cartão de crédito.");
 
                         } else if (forma == 2) {
 
-                            System.out.println(
-                                    "Pagamento realizado com Cartão de débito."
-                            );
+                            formaPagamento = "Cartão de débito";
+                            System.out.println("Pagamento realizado com Cartão de débito.");
 
                         } else if (forma == 3) {
 
-                            System.out.println(
-                                    "Pagamento realizado via Pix."
-                            );
+                            formaPagamento = "Pix";
+                            System.out.println("Pagamento realizado via Pix.");
 
                         } else {
 
-                            System.out.println(
-                                    "Forma de pagamento inválida."
-                            );
-
+                            System.out.println("Forma de pagamento inválida.");
                         }
+
+                        // SALVAR PAGAMENTO
+                        Pagamento pagamento = new Pagamento(
+                                listaAlunos.get(numero - 1).getNome(),
+                                formaPagamento
+                        );
+
+                        listaPagamentos.add(pagamento);
 
                     } else {
 
                         System.out.println("Aluno não encontrado.");
-
                     }
-
                 }
+            }
 
+            // HISTÓRICO DE PAGAMENTOS
+            else if (opcao == 6) {
+
+                System.out.println("\n=== HISTÓRICO DE PAGAMENTOS ===");
+
+                if (listaPagamentos.isEmpty()) {
+
+                    System.out.println("Nenhum pagamento registrado.");
+
+                } else {
+
+                    for (Pagamento p : listaPagamentos) {
+
+                        p.exibirPagamento();
+                        System.out.println("-------------------");
+                    }
+                }
             }
 
             // SAIR
-            else if (opcao == 6) {
+            else if (opcao == 7) {
 
                 System.out.println("Saindo do sistema...");
-
             }
 
             else {
 
                 System.out.println("Opcao invalida.");
-
             }
-
         }
 
         scanner.close();
